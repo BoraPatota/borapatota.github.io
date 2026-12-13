@@ -117,7 +117,8 @@ section { padding: 64px 16px; }
 .botao-app.claro { margin-top: 8px; background: transparent; color: var(--verde-escuro); border: 2px solid var(--verde-escuro); padding: 9px; }
 .placar { display: flex; align-items: center; justify-content: space-between; background: #161e1b; border: 1px solid #2a3833; border-radius: 14px; padding: 18px 12px; margin-top: 8px; }
 .placar div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 700; width: 70px; }
-.placar b { font-size: 34px; font-weight: 900; }
+.placar b { font-size: 30px; font-weight: 900; white-space: nowrap; }
+.placar div { flex-shrink: 0; width: 62px; }
 .placar i { color: #9eada7; font-style: normal; font-size: 22px; }
 .bola { width: 26px; height: 26px; border-radius: 50%; display: inline-block; }
 .bola.azul { background: #1d4ed8; }
