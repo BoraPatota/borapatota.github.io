@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite da patota · Bora Patota</title>
+<meta name="description" content="Entre na sua patota pelo app Bora Patota.">
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="marca" href="index.html"><img src="icone.png" alt="" width="44" height="44"><span>Bora Patota</span></a>
+  <nav><a href="index.html">Início</a><a href="termos.html">Termos de Uso</a><a href="privacidade.html">Privacidade</a><a href="excluir-conta.html">Excluir conta</a></nav>
+</header>
+<main>
+<h1>⚽ Convite da patota</h1>
+<p class="lead">Você foi convidado para entrar numa patota no <strong>Bora Patota</strong>.</p>
+<div id="codigo-bloco" hidden>
+  <p>Código do convite:</p>
+  <p><strong id="codigo" style="font-size:2em;letter-spacing:.15em;user-select:all"></strong></p>
+  <p><button class="botao" id="copiar" type="button" style="font:inherit;font-weight:700;border:0;cursor:pointer">📋 Copiar código</button></p>
+</div>
+<p><a class="botao" id="abrir" href="#">Abrir no app Bora Patota</a></p>
+
+<h2>Ainda não tem o app?</h2>
+<ol>
+  <li>Baixe o <strong>Bora Patota</strong> na loja de aplicativos do seu celular.</li>
+  <li>Crie a sua conta escolhendo <strong>Sou patoteiro</strong>. É grátis.</li>
+  <li>Toque em <strong>Entrar numa patota</strong>, digite o código acima e escolha o seu nome na lista.</li>
+</ol>
+<p class="dica">Ao entrar, a patota vê seu nome, seu @usuário, sua foto e sua posição. Você pode sair da patota quando quiser.</p>
+<script>
+  (function () {
+    var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    var abrir = document.getElementById('abrir');
+    if (c.length !== 8) { abrir.hidden = true; return; }
+    document.getElementById('codigo').textContent = c;
+    document.getElementById('codigo-bloco').hidden = false;
+    var copiar = document.getElementById('copiar');
+    // Copia só o código. Se o navegador não deixar, seleciona o código para copiar à mão.
+    var reserva = function () {
+      var campo = document.createElement('textarea');
+      campo.value = c;
+      campo.setAttribute('readonly', '');
+      campo.style.position = 'fixed';
+      campo.style.opacity = '0';
+      document.body.appendChild(campo);
+      campo.select();
+      var feito = false;
+      try { feito = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(campo);
+      if (feito) return ok();
+      var faixa = document.createRange();
+      faixa.selectNodeContents(document.getElementById('codigo'));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(faixa);
+      copiar.textContent = 'Toque e segure o código para copiar';
+    };
+    var ok = function () { copiar.textContent = 'Código copiado ✓'; };
+    copiar.onclick = function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(c).then(ok, reserva);
+      } else {
+        reserva();
+      }
+    };
+    abrir.href = 'borapatota://convite/' + c;
+  })();
+</script>
+
+</main>
+<footer>
+  <p>Bora Patota · Emerson Marciano da Silva · <a href="mailto:borapatota@gmail.com">borapatota@gmail.com</a></p>
+</footer>
+</body>
+</html>
